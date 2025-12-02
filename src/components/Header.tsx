@@ -2,8 +2,8 @@ import { useContext, useState } from "react";
 import { LOGO_URL } from "../utils/Constant";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
-import userContext from "../utils/UserContext";
-
+import UserContext from "../utils/UserContext";
+import { useSelector } from "react-redux";
 const Header = () => {
   const [btnName, setBtnName] = useState("Login");
 
@@ -22,9 +22,13 @@ const Header = () => {
   };
   const onlineStatus = useOnlineStatus(); //custom hooks
 
-  const data = useContext(userContext); //usercontext use chynne context nte value edkan
+  const data = useContext(UserContext); //usercontext use chynne context nte value edkan
   //or directly use destructuring like below
   // const {loggedInUser} = useContext(userContext)
+
+  //here subscribing the store using a selector
+  const cartItems = useSelector((store: any) => store.cart.items); //redux store nte use selector use chynne cart items edkan vendy aan
+  console.log(cartItems);
   return (
     <div className="flex justify-between shadow-lg sm:bg-white  lg:bg-white-100">
       <div className="logo">
@@ -49,8 +53,8 @@ const Header = () => {
           <li>
             <Link to="/grocery">Grocery</Link>
           </li>
-          <li>
-            <Link to="/cart">Cart</Link>
+          <li className="px-4 font-bold text-xl">
+            <Link to="/cart">Cart - ({cartItems.length} items)</Link>
           </li>
           <button
             className="login"
